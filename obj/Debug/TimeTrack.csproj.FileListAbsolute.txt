@@ -1,0 +1,36 @@
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\bin\Debug\TimeTrack.exe.config
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\bin\Debug\TimeTrack.exe
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\bin\Debug\TimeTrack.pdb
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\obj\Debug\TimeTrack.csproj.AssemblyReference.cache
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\obj\Debug\TimeTrack.Form1.resources
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\obj\Debug\TimeTrack.Properties.Resources.resources
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\obj\Debug\TimeTrack.csproj.GenerateResource.cache
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\obj\Debug\TimeTrack.csproj.CoreCompileInputs.cache
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\obj\Debug\TimeTrack.exe
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\obj\Debug\TimeTrack.pdb
+C:\Users\lucas.leite\OneDrive - Iosi Energia\Área de Trabalho\TimeTrack\TimeTrack\bin\Debug\TimeTrack.exe.config
+C:\Users\lucas.leite\OneDrive - Iosi Energia\Área de Trabalho\TimeTrack\TimeTrack\bin\Debug\TimeTrack.exe
+C:\Users\lucas.leite\OneDrive - Iosi Energia\Área de Trabalho\TimeTrack\TimeTrack\bin\Debug\TimeTrack.pdb
+C:\Users\lucas.leite\OneDrive - Iosi Energia\Área de Trabalho\TimeTrack\TimeTrack\obj\Debug\TimeTrack.csproj.AssemblyReference.cache
+C:\Users\lucas.leite\OneDrive - Iosi Energia\Área de Trabalho\TimeTrack\TimeTrack\obj\Debug\TimeTrack.Form1.resources
+C:\Users\lucas.leite\OneDrive - Iosi Energia\Área de Trabalho\TimeTrack\TimeTrack\obj\Debug\TimeTrack.Properties.Resources.resources
+C:\Users\lucas.leite\OneDrive - Iosi Energia\Área de Trabalho\TimeTrack\TimeTrack\obj\Debug\TimeTrack.csproj.GenerateResource.cache
+C:\Users\lucas.leite\OneDrive - Iosi Energia\Área de Trabalho\TimeTrack\TimeTrack\obj\Debug\TimeTrack.csproj.CoreCompileInputs.cache
+C:\Users\lucas.leite\OneDrive - Iosi Energia\Área de Trabalho\TimeTrack\TimeTrack\obj\Debug\TimeTrack.exe
+C:\Users\lucas.leite\OneDrive - Iosi Energia\Área de Trabalho\TimeTrack\TimeTrack\obj\Debug\TimeTrack.pdb
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\bin\Debug\TimeTrack.exe.config
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\bin\Debug\TimeTrack.exe
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\bin\Debug\TimeTrack.pdb
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\obj\Debug\TimeTrack.csproj.AssemblyReference.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\obj\Debug\TimeTrack.Form1.resources
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\obj\Debug\TimeTrack.Properties.Resources.resources
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\obj\Debug\TimeTrack.csproj.GenerateResource.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\obj\Debug\TimeTrack.csproj.CoreCompileInputs.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\obj\Debug\TimeTrack.exe
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\obj\Debug\TimeTrack.pdb
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\TimeTrack.csproj.AssemblyReference.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\TimeTrack.Form1.resources
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\TimeTrack.Properties.Resources.resources
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\TimeTrack.csproj.GenerateResource.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\TimeTrack.csproj.SuggestedBindingRedirects.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\TimeTrack V1.4.exe.config

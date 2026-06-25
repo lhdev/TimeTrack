@@ -1,0 +1,20 @@
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\bin\Release\TimeTrack.exe.config
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\bin\Release\TimeTrack.exe
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\bin\Release\TimeTrack.pdb
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\obj\Release\TimeTrack.csproj.AssemblyReference.cache
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\obj\Release\TimeTrack.Form1.resources
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\obj\Release\TimeTrack.Properties.Resources.resources
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\obj\Release\TimeTrack.csproj.GenerateResource.cache
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\obj\Release\TimeTrack.csproj.CoreCompileInputs.cache
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\obj\Release\TimeTrack.exe
+C:\Users\lucas.leite\Documents\TimeTrack\TimeTrack\obj\Release\TimeTrack.pdb
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\obj\Release\TimeTrack.csproj.AssemblyReference.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\obj\Release\TimeTrack.Form1.resources
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\obj\Release\TimeTrack.Properties.Resources.resources
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\obj\Release\TimeTrack.csproj.GenerateResource.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\obj\Release\TimeTrack.csproj.CoreCompileInputs.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\bin\Release\TimeTrack V1.4.exe.config
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\bin\Release\TimeTrack V1.4.exe
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\bin\Release\TimeTrack V1.4.pdb
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\obj\Release\TimeTrack V1.4.exe
+C:\Users\lucas.leite\Documents\TimeTrackV1.3\obj\Release\TimeTrack V1.4.pdb

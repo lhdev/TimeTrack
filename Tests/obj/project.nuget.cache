@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "dgSpecHash": "Gisn1TxFGV0=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.4\\Tests\\TimeTrack.Tests.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\lucas.leite\\.nuget\\packages\\microsoft.codecoverage\\17.8.0\\microsoft.codecoverage.17.8.0.nupkg.sha512",
+    "C:\\Users\\lucas.leite\\.nuget\\packages\\microsoft.net.test.sdk\\17.8.0\\microsoft.net.test.sdk.17.8.0.nupkg.sha512",
+    "C:\\Users\\lucas.leite\\.nuget\\packages\\nunit\\3.13.3\\nunit.3.13.3.nupkg.sha512",
+    "C:\\Users\\lucas.leite\\.nuget\\packages\\nunit3testadapter\\4.4.0\\nunit3testadapter.4.4.0.nupkg.sha512",
+    "C:\\Users\\lucas.leite\\.nuget\\packages\\system.buffers\\4.5.1\\system.buffers.4.5.1.nupkg.sha512",
+    "C:\\Users\\lucas.leite\\.nuget\\packages\\system.memory\\4.5.5\\system.memory.4.5.5.nupkg.sha512",
+    "C:\\Users\\lucas.leite\\.nuget\\packages\\system.numerics.vectors\\4.5.0\\system.numerics.vectors.4.5.0.nupkg.sha512",
+    "C:\\Users\\lucas.leite\\.nuget\\packages\\system.resources.extensions\\8.0.0\\system.resources.extensions.8.0.0.nupkg.sha512",
+    "C:\\Users\\lucas.leite\\.nuget\\packages\\system.runtime.compilerservices.unsafe\\4.5.3\\system.runtime.compilerservices.unsafe.4.5.3.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,19 @@
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\net472\TimeTrack.csproj.AssemblyReference.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\net472\TimeTrack.csproj.SuggestedBindingRedirects.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\net472\TimeTrack V1.4.exe.config
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\net472\TimeTrack.Form1.resources
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\net472\TimeTrack.Properties.Resources.resources
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\net472\TimeTrack.csproj.GenerateResource.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\net472\TimeTrack.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\net472\TimeTrack.csproj.CoreCompileInputs.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\bin\Debug\net472\TimeTrack V1.4.exe.config
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\bin\Debug\net472\TimeTrack V1.4.exe
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\bin\Debug\net472\TimeTrack V1.4.pdb
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\bin\Debug\net472\System.Buffers.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\bin\Debug\net472\System.Memory.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\bin\Debug\net472\System.Numerics.Vectors.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\bin\Debug\net472\System.Resources.Extensions.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\bin\Debug\net472\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\net472\TimeTrack.csproj.Up2Date
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\net472\TimeTrack V1.4.exe
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\net472\TimeTrack V1.4.pdb
