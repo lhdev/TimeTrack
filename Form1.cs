@@ -12,6 +12,11 @@ namespace TimeTrack
         private readonly SessionTimer _session = new SessionTimer();
 
         private const uint TEMPO_LIMITE_INATIVIDADE = 600000; // 10 minutos
+        // Referência:
+        // 3 minutos  = 180000 ms
+        // 5 minutos  = 300000 ms
+        // 10 minutos = 600000 ms
+        // 15 minutos = 900000 ms
 
         private bool _bloqueadoPorInatividade = false;
 
