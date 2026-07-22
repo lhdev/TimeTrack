@@ -60,9 +60,13 @@
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
     <Compile Include="Interfaces\IStorageService.cs" />
+    <Compile Include="..\Interfaces\IIdleDetector.cs" />
+    <Compile Include="..\Services\IdleDetector.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\NetworkStorageService.cs" />
+    <Compile Include="Services\ProjectHistoryService.cs" />
+    <Compile Include="Services\SystemLockService.cs" />
     <Compile Include="TimeEntry.cs" />
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>

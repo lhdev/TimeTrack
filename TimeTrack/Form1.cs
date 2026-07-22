@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Windows.Forms;
 using TimeTrack.Interfaces;
 using TimeTrack.Services;
@@ -14,17 +15,28 @@ namespace TimeTrack
         private bool _estaPausado = false;
         private bool _estaRodando = false;
         private readonly IStorageService _storage;
+        private readonly IIdleDetector _idleDetector;
         private readonly string _currentUser;
+        private readonly System.Collections.Generic.List<string> _recentProjects;
 
         //time bloqueio
         private const uint TEMPO_LIMITE_INATIVIDADE = 10000;
         private bool _bloqueadoPorInatividade = false;
 
         public Form1()
+            : this(new NetworkStorageService(), new TimeTrack.Services.IdleDetector())
+        {
+        }
+
+        public Form1(IStorageService storage, IIdleDetector idleDetector)
         {
             InitializeComponent();
-            _storage = new NetworkStorageService();
+            _storage = storage ?? throw new ArgumentNullException(nameof(storage));
+            _idleDetector = idleDetector ?? throw new ArgumentNullException(nameof(idleDetector));
             _currentUser = Environment.UserName;
+            _recentProjects = ProjectHistoryService.LoadRecentProjects().ToList();
+            ConfigureProjectTextAutoComplete();
+
             lblUsuario.Text = $"Usuário: {_currentUser}";
             btnEnd.Enabled = false;
             btnPause.Enabled = false;
@@ -37,6 +49,10 @@ namespace TimeTrack
                 MessageBox.Show("Informe o projeto.");
                 return;
             }
+
+            string projetoAtual = txtProjeto.Text.Trim();
+            AddProjectToHistory(projetoAtual);
+
             _startTime = DateTime.Now;
             _startTimeOriginal = DateTime.Now;
             _tempoAcumulado = TimeSpan.Zero;
@@ -45,6 +61,8 @@ namespace TimeTrack
             _bloqueadoPorInatividade = false;
 
             tmrRelogio.Start();
+            MinimizeOnStart();
+
             btnStart.Enabled = false;
             btnPause.Enabled = true;
             btnEnd.Enabled = true;
@@ -131,8 +149,10 @@ namespace TimeTrack
             _bloqueadoPorInatividade = true;
             btnPause.Text = "Retomar";
 
-            this.WindowState = FormWindowState.Minimized;
-            notifyIcon1.ShowBalloonTip(3000, "TimeTrack", "Pausado por inatividade.", ToolTipIcon.Info);
+            MinimizeOnStart();
+            SystemLockService.TryLock();
+
+            notifyIcon1.ShowBalloonTip(3000, "TimeTrack", "Pausado por inatividade e bloqueado.", ToolTipIcon.Info);
         }
 
         private void VerificarRetorno()
@@ -172,6 +192,7 @@ namespace TimeTrack
             _tempoAcumulado = TimeSpan.Zero;
             btnPause.Text = "Pausar";
             _bloqueadoPorInatividade = false;
+            notifyIcon1.Visible = false;
         }
 
         protected override void OnResize(EventArgs e)
@@ -199,6 +220,36 @@ namespace TimeTrack
             {
                 base.OnFormClosing(e);
             }
+        }
+
+        private void ConfigureProjectTextAutoComplete()
+        {
+            txtProjeto.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            txtProjeto.AutoCompleteSource = AutoCompleteSource.CustomSource;
+            txtProjeto.AutoCompleteCustomSource.Clear();
+            txtProjeto.AutoCompleteCustomSource.AddRange(_recentProjects.ToArray());
+        }
+
+        private void AddProjectToHistory(string projeto)
+        {
+            if (string.IsNullOrWhiteSpace(projeto))
+                return;
+
+            projeto = projeto.Trim();
+            _recentProjects.RemoveAll(item => string.Equals(item, projeto, StringComparison.OrdinalIgnoreCase));
+            _recentProjects.Insert(0, projeto);
+
+            if (_recentProjects.Count > 3)
+                _recentProjects.RemoveRange(3, _recentProjects.Count - 3);
+
+            ProjectHistoryService.SaveRecentProjects(_recentProjects);
+            ConfigureProjectTextAutoComplete();
+        }
+
+        private void MinimizeOnStart()
+        {
+            this.WindowState = FormWindowState.Minimized;
+            notifyIcon1.Visible = true;
         }
     } // Fim da Classe Form1
 
