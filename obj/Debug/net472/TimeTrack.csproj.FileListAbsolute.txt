@@ -18,3 +18,5 @@ C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\net472\TimeTrack.csproj.U
 C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\net472\TimeTrack V1.4.exe
 C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\net472\TimeTrack V1.4.pdb
 C:\Users\lucas.leite\Documents\TimeTrackV1.4\obj\Debug\net472\TimeTrack.sourcelink.json
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\bin\Debug\net472\DocumentFormat.OpenXml.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.4\bin\Debug\net472\DocumentFormat.OpenXml.Framework.dll

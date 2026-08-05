@@ -50,6 +50,10 @@
         "net472": {
           "targetAlias": "net472",
           "dependencies": {
+            "DocumentFormat.OpenXml": {
+              "target": "Package",
+              "version": "[3.0.0, )"
+            },
             "System.Resources.Extensions": {
               "target": "Package",
               "version": "[8.0.0, )"

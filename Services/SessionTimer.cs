@@ -87,7 +87,7 @@ namespace TimeTrack.Services
             return pause;
         }
 
-        public TimeEntry End(string usuario, string projeto)
+        public TimeEntry End(string usuario, string projeto, bool ehReuniao)
         {
             if (!_estaPausado)
                 _tempoAcumulado += _now() - _startTime;
@@ -100,7 +100,8 @@ namespace TimeTrack.Services
                 Projeto = projeto,
                 Inicio = _startTimeOriginal,
                 Fim = DateTime.Now,
-                Duracao = _tempoAcumulado
+                Duracao = _tempoAcumulado,
+                EhReuniao = ehReuniao
             };
 
             Reset();

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -7,6 +8,8 @@ using System.Windows.Forms;
 using TimeTrack.Interfaces;
 using TimeTrack.Services;
 using System.Drawing;
+using DocumentFormat.OpenXml.Packaging;
+using Spreadsheet = DocumentFormat.OpenXml.Spreadsheet;
 
 namespace TimeTrack
 {
@@ -15,8 +18,16 @@ namespace TimeTrack
         private readonly IIdleDetector _idleDetector;
         private readonly SessionTimer _session = new SessionTimer();
         private readonly List<string> _recentProjects;
+        private readonly List<string> _costCenterHistory;
+        private DateTime _lastCostCenterHistoryLoadDate = DateTime.MinValue;
         private DateTime _popupShownTime = DateTime.MinValue;
         private bool _startupLockTriggered = false;
+        private readonly string[] COST_CENTER_WORKBOOK_PATHS = new[]
+        {
+            @"\\192.168.1.2\Contratos\Centro de custo.xlsx",
+            @"P:\\Contratos\\Centro de custo.xlsx"
+        };
+        private bool _costCenterHistoryWarningShown = false;
         private bool _bloqueadoPorStartup = false;
         private TimeSpan _startupLockInterval = TEMPO_SEM_TEXTO;
 
@@ -31,6 +42,7 @@ namespace TimeTrack
         // 15 minutos = 900000 ms
 
         private bool _bloqueadoPorInatividade = false;
+        private bool _isMeetingSession = false;
 
         //  CONTROLE DE NOTIFICAÇÃO
         private bool _aguardandoConfirmacaoRetorno = false;
@@ -51,20 +63,25 @@ namespace TimeTrack
             InitializeComponent();
             _storage = storage ?? throw new ArgumentNullException(nameof(storage));
             _idleDetector = idleDetector ?? throw new ArgumentNullException(nameof(idleDetector));
+            DisableCloseButton();
             _currentUser = Environment.UserName;
+            _costCenterHistory = LoadCostCenterHistoryFromExcel().ToList();
             _recentProjects = LoadRecentProjects().ToList();
             ConfigureProjectTextAutoComplete();
 
             lblUsuario.Text = $"Usuário: {_currentUser}";
             btnEnd.Enabled = false;
             btnPause.Enabled = false;
+            btnMeeting.Enabled = false;
             lblCronometro.ForeColor = _corNormal;
+            UpdateMeetingButtonState();
         }
 
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
             EnsurePopupShownTime();
+            RefreshCostCenterHistoryIfNeeded();
         }
         
         private void EnsurePopupShownTime()
@@ -102,6 +119,7 @@ namespace TimeTrack
             }
 
             _session.Start();
+            _isMeetingSession = false;
             _bloqueadoPorInatividade = false;
             _aguardandoConfirmacaoRetorno = false;
 
@@ -115,6 +133,44 @@ namespace TimeTrack
             btnEnd.Enabled = true;
             txtProjeto.Enabled = false;
             btnPause.Text = "Pausar";
+            UpdateMeetingButtonState();
+        }
+
+        private void btnMeeting_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtProjeto.Text))
+            {
+                MessageBox.Show("Informe o projeto.");
+                return;
+            }
+
+            _session.Start();
+            _isMeetingSession = true;
+            _bloqueadoPorInatividade = false;
+            _aguardandoConfirmacaoRetorno = false;
+
+            AddProjectToHistory(txtProjeto.Text.Trim());
+            AtualizarCorCronometro();
+            tmrRelogio.Start();
+            MinimizeOnStart();
+
+            btnStart.Enabled = false;
+            btnMeeting.Enabled = false;
+            btnPause.Enabled = true;
+            btnEnd.Enabled = true;
+            txtProjeto.Enabled = false;
+            btnPause.Text = "Pausar";
+            UpdateMeetingButtonState();
+        }
+
+        private void txtProjeto_TextChanged(object sender, EventArgs e)
+        {
+            UpdateMeetingButtonState();
+        }
+
+        private void UpdateMeetingButtonState()
+        {
+            btnMeeting.Enabled = !string.IsNullOrWhiteSpace(txtProjeto.Text) && !_session.EstaRodando;
         }
 
         private void btnPause_Click(object sender, EventArgs e)
@@ -147,6 +203,7 @@ namespace TimeTrack
 
         private void tmrRelogio_Tick(object sender, EventArgs e)
         {
+            RefreshCostCenterHistoryIfNeeded();
             uint idleMs = _idleDetector.GetIdleTime();
 
             if (!_startupLockTriggered && string.IsNullOrWhiteSpace(txtProjeto.Text) && _popupShownTime != DateTime.MinValue && DateTime.Now - _popupShownTime >= _startupLockInterval)
@@ -168,7 +225,7 @@ namespace TimeTrack
                 HandleStartupUnlock();
             }
 
-            if (_session.EstaRodando && !_session.EstaPausado && idleMs >= TEMPO_LIMITE_INATIVIDADE)
+            if (_session.EstaRodando && !_session.EstaPausado && !_isMeetingSession && idleMs >= TEMPO_LIMITE_INATIVIDADE)
             {
                 PausarPorInatividade(idleMs);
             }
@@ -270,7 +327,7 @@ namespace TimeTrack
             tmrRelogio.Stop();
 
             var tempoParado = _session.GetPauseAccumulated();
-            var novoRegistro = _session.End(_currentUser, txtProjeto.Text);
+            var novoRegistro = _session.End(_currentUser, txtProjeto.Text, _isMeetingSession);
 
             try
             {
@@ -300,19 +357,20 @@ namespace TimeTrack
             lblCronometro.Text = "00:00:00";
             lblCronometro.ForeColor = _corNormal;
 
-            
             _bloqueadoPorInatividade = false;
+            _isMeetingSession = false;
             _aguardandoConfirmacaoRetorno = false;
             notifyIcon1.Visible = false;
+            UpdateMeetingButtonState();
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            if (_session.EstaRodando && e.CloseReason == CloseReason.UserClosing)
+            if (e.CloseReason == CloseReason.UserClosing)
             {
-                MessageBox.Show("Finalize o projeto antes de fechar!", "Aviso",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 e.Cancel = true;
+                WindowState = FormWindowState.Minimized;
+                notifyIcon1.Visible = true;
             }
         }
 
@@ -321,7 +379,138 @@ namespace TimeTrack
             txtProjeto.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             txtProjeto.AutoCompleteSource = AutoCompleteSource.CustomSource;
             txtProjeto.AutoCompleteCustomSource.Clear();
-            txtProjeto.AutoCompleteCustomSource.AddRange(_recentProjects.ToArray());
+            var historyItems = _recentProjects
+                .Concat(_costCenterHistory)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+            txtProjeto.AutoCompleteCustomSource.AddRange(historyItems);
+        }
+
+        private void RefreshCostCenterHistoryIfNeeded()
+        {
+            if (_lastCostCenterHistoryLoadDate.Date == DateTime.Today)
+                return;
+
+            var history = LoadCostCenterHistoryFromExcel().ToList();
+            _costCenterHistory.Clear();
+            _costCenterHistory.AddRange(history);
+            _lastCostCenterHistoryLoadDate = DateTime.Today;
+            ConfigureProjectTextAutoComplete();
+        }
+
+        private IEnumerable<string> LoadCostCenterHistoryFromExcel()
+        {
+            string workbookPath = GetExistingCostCenterWorkbookPath();
+            if (string.IsNullOrWhiteSpace(workbookPath))
+            {
+                ShowCostCenterHistoryWarning($"Arquivo do Centro de custo não encontrado em nenhum caminho configurado.");
+                return Enumerable.Empty<string>();
+            }
+
+            try
+            {
+                using (var spreadsheet = SpreadsheetDocument.Open(workbookPath, false))
+                {
+                    WorkbookPart workbookPart = spreadsheet.WorkbookPart;
+                    if (workbookPart == null)
+                        return Enumerable.Empty<string>();
+
+                    Spreadsheet.Sheet sheet = workbookPart.Workbook.Sheets.OfType<Spreadsheet.Sheet>().FirstOrDefault();
+                    if (sheet == null)
+                        return Enumerable.Empty<string>();
+
+                    WorksheetPart worksheetPart = workbookPart.GetPartById(sheet.Id) as WorksheetPart;
+                    if (worksheetPart == null)
+                        return Enumerable.Empty<string>();
+
+                    Spreadsheet.SharedStringTable sharedStringTable = workbookPart.SharedStringTablePart?.SharedStringTable;
+                    var values = new List<string>();
+
+                    foreach (Spreadsheet.Row row in worksheetPart.Worksheet.Descendants<Spreadsheet.Row>().Where(r => r.RowIndex.Value >= 7))
+                    {
+                        Spreadsheet.Cell cell = row.Elements<Spreadsheet.Cell>().FirstOrDefault(c => GetColumnName(c.CellReference) == "N");
+                        if (cell == null)
+                            continue;
+
+                        string value = GetCellText(cell, sharedStringTable);
+                        if (string.IsNullOrWhiteSpace(value))
+                            continue;
+
+                        values.Add(value.Trim());
+                    }
+
+                    return values
+                        .Distinct(StringComparer.OrdinalIgnoreCase)
+                        .ToList();
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Falha ao carregar histórico do Centro de custo: {ex}");
+                ShowCostCenterHistoryWarning($"Erro ao ler o arquivo Centro de custo: {ex.Message}");
+                return Enumerable.Empty<string>();
+            }
+        }
+
+        private void ShowCostCenterHistoryWarning(string message)
+        {
+            if (_costCenterHistoryWarningShown)
+                return;
+
+            _costCenterHistoryWarningShown = true;
+            MessageBox.Show(message + "\nO histórico do Excel não será carregado.", "TimeTrack - Histórico de Centro de custo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        private string GetExistingCostCenterWorkbookPath()
+        {
+            foreach (var path in COST_CENTER_WORKBOOK_PATHS)
+            {
+                if (File.Exists(path))
+                    return path;
+            }
+            return null;
+        }
+
+        private static string GetCellText(Spreadsheet.Cell cell, Spreadsheet.SharedStringTable sharedStringTable)
+        {
+            if (cell == null)
+                return string.Empty;
+
+            if (cell.DataType != null)
+            {
+                if (cell.DataType.Value == Spreadsheet.CellValues.SharedString)
+                {
+                    if (sharedStringTable != null && int.TryParse(cell.CellValue?.Text, out int index))
+                    {
+                        return sharedStringTable.ElementAt(index).InnerText;
+                    }
+                    return cell.CellValue?.Text ?? string.Empty;
+                }
+
+                if (cell.DataType.Value == Spreadsheet.CellValues.InlineString)
+                {
+                    return cell.InlineString?.Text?.Text ?? string.Empty;
+                }
+            }
+
+            return cell.CellValue?.Text ?? string.Empty;
+        }
+
+        private static string GetColumnName(string cellReference)
+        {
+            if (string.IsNullOrWhiteSpace(cellReference))
+                return string.Empty;
+
+            string columnName = string.Empty;
+            foreach (char ch in cellReference)
+            {
+                if (char.IsLetter(ch))
+                    columnName += ch;
+                else
+                    break;
+            }
+
+            return columnName;
         }
 
         private void AddProjectToHistory(string projeto)
@@ -378,6 +567,29 @@ namespace TimeTrack
 
         [DllImport("user32.dll", SetLastError = true)]
         private static extern bool LockWorkStation();
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern IntPtr GetSystemMenu(IntPtr hWnd, bool bRevert);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern bool DeleteMenu(IntPtr hMenu, uint uPosition, uint uFlags);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern bool DrawMenuBar(IntPtr hWnd);
+
+        private const uint SC_CLOSE = 0xF060;
+        private const uint MF_BYCOMMAND = 0x00000000;
+        private const uint MF_REMOVE = 0x00001000;
+
+        private void DisableCloseButton()
+        {
+            IntPtr hMenu = GetSystemMenu(this.Handle, false);
+            if (hMenu != IntPtr.Zero)
+            {
+                DeleteMenu(hMenu, SC_CLOSE, MF_BYCOMMAND | MF_REMOVE);
+                DrawMenuBar(this.Handle);
+            }
+        }
 
         private void TryLockWorkstation()
         {

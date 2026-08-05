@@ -32,7 +32,7 @@ namespace TimeTrack.Tests
             clock.Advance(TimeSpan.FromMinutes(20)); // work 20m
 
             var tempoParado = timer.GetPauseAccumulated();
-            var entry = timer.End("user","proj");
+            var entry = timer.End("user","proj", false);
 
             Assert.AreEqual(TimeSpan.FromMinutes(30), entry.Duracao, "Duracao deve ser soma dos períodos de trabalho (10+20)");
             Assert.AreEqual(TimeSpan.FromMinutes(5), tempoParado, "Tempo de pausa acumulado deve ser 5 minutos");
@@ -56,7 +56,7 @@ namespace TimeTrack.Tests
             clock.Advance(TimeSpan.FromMinutes(40));
 
             var tempoParado = timer.GetPauseAccumulated();
-            var entry = timer.End("user","proj");
+            var entry = timer.End("user","proj", false);
 
             // work should be from 09:00 to 09:25 => 25 minutes
             Assert.AreEqual(TimeSpan.FromMinutes(25), entry.Duracao);

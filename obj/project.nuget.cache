@@ -1,9 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "Tu37Aan1TJQ=",
+  "dgSpecHash": "VexpazimbRs=",
   "success": true,
   "projectFilePath": "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.4\\TimeTrack.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\lucas.leite\\.nuget\\packages\\documentformat.openxml\\3.0.0\\documentformat.openxml.3.0.0.nupkg.sha512",
+    "C:\\Users\\lucas.leite\\.nuget\\packages\\documentformat.openxml.framework\\3.0.0\\documentformat.openxml.framework.3.0.0.nupkg.sha512",
     "C:\\Users\\lucas.leite\\.nuget\\packages\\system.buffers\\4.5.1\\system.buffers.4.5.1.nupkg.sha512",
     "C:\\Users\\lucas.leite\\.nuget\\packages\\system.memory\\4.5.5\\system.memory.4.5.5.nupkg.sha512",
     "C:\\Users\\lucas.leite\\.nuget\\packages\\system.numerics.vectors\\4.5.0\\system.numerics.vectors.4.5.0.nupkg.sha512",

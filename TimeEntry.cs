@@ -11,6 +11,7 @@ namespace TimeTrack
 
         // TEMPO REAL DE TRABALHO (já descontando pausas)
         public TimeSpan Duracao { get; set; }
+        public bool EhReuniao { get; set; }
 
         public string FormatarParaArquivo()
         {
