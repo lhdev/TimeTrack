@@ -33,8 +33,9 @@ namespace TimeTrack.Services
 
         public void Start()
         {
-            _startTime = _now();
-            _startTimeOriginal = _now();
+            DateTime now = _now();
+            _startTime = now;
+            _startTimeOriginal = now;
             _tempoAcumulado = TimeSpan.Zero;
             _tempoPausaAcumulado = TimeSpan.Zero;
             _inicioPausa = null;
@@ -45,21 +46,23 @@ namespace TimeTrack.Services
         public void PauseManual()
         {
             if (!_estaRodando) return;
-            _tempoAcumulado += _now() - _startTime;
-            _inicioPausa = _now();
+            DateTime now = _now();
+            _tempoAcumulado += now - _startTime;
+            _inicioPausa = now;
             _estaPausado = true;
         }
 
         public void Resume()
         {
             if (!_estaRodando) return;
+            DateTime now = _now();
             if (_inicioPausa.HasValue)
             {
-                _tempoPausaAcumulado += _now() - _inicioPausa.Value;
+                _tempoPausaAcumulado += now - _inicioPausa.Value;
                 _inicioPausa = null;
             }
 
-            _startTime = _now();
+            _startTime = now;
             _estaPausado = false;
         }
 
@@ -73,33 +76,36 @@ namespace TimeTrack.Services
 
         public TimeSpan GetElapsed()
         {
+            DateTime now = _now();
             TimeSpan tempoAtual = _tempoAcumulado;
             if (!_estaPausado && _estaRodando)
-                tempoAtual += _now() - _startTime;
+                tempoAtual += now - _startTime;
             return tempoAtual;
         }
 
         public TimeSpan GetPauseAccumulated()
         {
+            DateTime now = _now();
             TimeSpan pause = _tempoPausaAcumulado;
             if (_inicioPausa.HasValue)
-                pause += _now() - _inicioPausa.Value;
+                pause += now - _inicioPausa.Value;
             return pause;
         }
 
         public TimeEntry End(string usuario, string projeto, bool ehReuniao)
         {
+            DateTime now = _now();
             if (!_estaPausado)
-                _tempoAcumulado += _now() - _startTime;
+                _tempoAcumulado += now - _startTime;
             else if (_inicioPausa.HasValue)
-                _tempoPausaAcumulado += _now() - _inicioPausa.Value;
+                _tempoPausaAcumulado += now - _inicioPausa.Value;
 
             var entry = new TimeEntry
             {
                 Usuario = usuario,
                 Projeto = projeto,
                 Inicio = _startTimeOriginal,
-                Fim = DateTime.Now,
+                Fim = now,
                 Duracao = _tempoAcumulado,
                 EhReuniao = ehReuniao
             };

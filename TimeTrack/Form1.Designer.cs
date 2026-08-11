@@ -104,7 +104,9 @@
             this.Controls.Add(this.btnEnd);
             this.Controls.Add(this.btnStart);
             this.Controls.Add(this.txtProjeto);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            // Icon loading from resources caused runtime type resolution issues on target machines.
+            // Use no icon here to avoid deserialization of external types at startup.
+            this.Icon = null;
             this.Name = "Form1";
             this.Text = "Time Tracker";
             this.ResumeLayout(false);

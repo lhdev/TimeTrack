@@ -21,10 +21,9 @@ namespace TimeTrack.Services
 
                 string caminhoCompleto = Path.Combine(pastaUsuario, _arquivoNome);
 
-                // 2. Lógica de cálculo conforme seu exemplo
-                TimeSpan tempoTotalGeral = entry.Fim - entry.Inicio;
-                TimeSpan tempoTrabalho = entry.Duracao;
-                TimeSpan tempoParado = tempoTotalGeral - tempoTrabalho;
+                // 2. Lógica de cálculo correta
+                TimeSpan tempoTrabalho = entry.Fim - entry.Inicio;
+                TimeSpan tempoParado = tempoTrabalho - entry.Duracao;
                 if (tempoParado < TimeSpan.Zero) tempoParado = TimeSpan.Zero;
                 TimeSpan tempoRealTrabalho = tempoTrabalho - tempoParado;
                 if (tempoRealTrabalho < TimeSpan.Zero) tempoRealTrabalho = TimeSpan.Zero;
@@ -33,8 +32,8 @@ namespace TimeTrack.Services
                 TimeSpan tempoReuniao = entry.EhReuniao ? tempoTrabalho : TimeSpan.Zero;
 
                 // 3. Formatação das strings
-                string strInicio = entry.Inicio.ToString("dd/MM/yyyy HH:mm");
-                string strFim = entry.Fim.ToString("dd/MM/yyyy HH:mm");
+                string strInicio = entry.Inicio.ToString("dd/MM/yyyy HH:mm:ss");
+                string strFim = entry.Fim.ToString("dd/MM/yyyy HH:mm:ss");
                 string strTrabalho = tempoTrabalhoNormal.ToString(@"hh\:mm\:ss");
                 string strReuniao = tempoReuniao.ToString(@"hh\:mm\:ss");
                 string strParado = tempoParado.ToString(@"hh\:mm\:ss");

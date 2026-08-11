@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using TimeTrack.Interfaces;
 using TimeTrack.Services;
@@ -18,6 +20,7 @@ namespace TimeTrack
         private readonly IIdleDetector _idleDetector;
         private readonly string _currentUser;
         private readonly System.Collections.Generic.List<string> _recentProjects;
+        private bool _projectHistoryLoadStarted;
 
         //time bloqueio
         private const uint TEMPO_LIMITE_INATIVIDADE = 10000;
@@ -34,8 +37,9 @@ namespace TimeTrack
             _storage = storage ?? throw new ArgumentNullException(nameof(storage));
             _idleDetector = idleDetector ?? throw new ArgumentNullException(nameof(idleDetector));
             _currentUser = Environment.UserName;
-            _recentProjects = ProjectHistoryService.LoadRecentProjects().ToList();
+            _recentProjects = new System.Collections.Generic.List<string>();
             ConfigureProjectTextAutoComplete();
+            BeginProjectHistoryLoad();
 
             lblUsuario.Text = $"Usuário: {_currentUser}";
             btnEnd.Enabled = false;
@@ -220,6 +224,41 @@ namespace TimeTrack
             {
                 base.OnFormClosing(e);
             }
+        }
+
+        private async void BeginProjectHistoryLoad()
+        {
+            if (_projectHistoryLoadStarted || IsDisposed)
+                return;
+
+            _projectHistoryLoadStarted = true;
+
+            try
+            {
+                var recentProjects = await Task.Run(() => ProjectHistoryService.LoadRecentProjects().ToList());
+                if (IsDisposed)
+                    return;
+
+                if (InvokeRequired)
+                {
+                    BeginInvoke(new Action(() => ApplyProjectHistory(recentProjects)));
+                }
+                else
+                {
+                    ApplyProjectHistory(recentProjects);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Falha ao carregar o histórico de projetos: {ex}");
+            }
+        }
+
+        private void ApplyProjectHistory(System.Collections.Generic.IEnumerable<string> recentProjects)
+        {
+            _recentProjects.Clear();
+            _recentProjects.AddRange(recentProjects ?? Enumerable.Empty<string>());
+            ConfigureProjectTextAutoComplete();
         }
 
         private void ConfigureProjectTextAutoComplete()

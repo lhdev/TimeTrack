@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using TimeTrack.Interfaces;
 using TimeTrack.Services;
@@ -20,6 +21,7 @@ namespace TimeTrack
         private readonly List<string> _recentProjects;
         private readonly List<string> _costCenterHistory;
         private DateTime _lastCostCenterHistoryLoadDate = DateTime.MinValue;
+        private bool _costCenterHistoryLoadStarted;
         private DateTime _popupShownTime = DateTime.MinValue;
         private bool _startupLockTriggered = false;
         private readonly string[] COST_CENTER_WORKBOOK_PATHS = new[]
@@ -65,9 +67,10 @@ namespace TimeTrack
             _idleDetector = idleDetector ?? throw new ArgumentNullException(nameof(idleDetector));
             DisableCloseButton();
             _currentUser = Environment.UserName;
-            _costCenterHistory = LoadCostCenterHistoryFromExcel().ToList();
+            _costCenterHistory = new List<string>();
             _recentProjects = LoadRecentProjects().ToList();
             ConfigureProjectTextAutoComplete();
+            BeginCostCenterHistoryLoad();
 
             lblUsuario.Text = $"Usuário: {_currentUser}";
             btnEnd.Enabled = false;
@@ -386,16 +389,48 @@ namespace TimeTrack
             txtProjeto.AutoCompleteCustomSource.AddRange(historyItems);
         }
 
-        private void RefreshCostCenterHistoryIfNeeded()
+        private async void BeginCostCenterHistoryLoad()
         {
-            if (_lastCostCenterHistoryLoadDate.Date == DateTime.Today)
+            if (_costCenterHistoryLoadStarted || IsDisposed)
                 return;
 
-            var history = LoadCostCenterHistoryFromExcel().ToList();
+            _costCenterHistoryLoadStarted = true;
+
+            try
+            {
+                var history = await Task.Run(() => LoadCostCenterHistoryFromExcel().ToList());
+                if (IsDisposed)
+                    return;
+
+                if (InvokeRequired)
+                {
+                    BeginInvoke(new Action(() => ApplyCostCenterHistory(history)));
+                }
+                else
+                {
+                    ApplyCostCenterHistory(history);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Falha ao carregar o histórico do centro de custo em background: {ex}");
+            }
+        }
+
+        private void ApplyCostCenterHistory(IEnumerable<string> history)
+        {
             _costCenterHistory.Clear();
-            _costCenterHistory.AddRange(history);
+            _costCenterHistory.AddRange(history ?? Enumerable.Empty<string>());
             _lastCostCenterHistoryLoadDate = DateTime.Today;
             ConfigureProjectTextAutoComplete();
+        }
+
+        private void RefreshCostCenterHistoryIfNeeded()
+        {
+            if (_lastCostCenterHistoryLoadDate.Date == DateTime.Today || _costCenterHistoryLoadStarted)
+                return;
+
+            BeginCostCenterHistoryLoad();
         }
 
         private IEnumerable<string> LoadCostCenterHistoryFromExcel()
@@ -458,7 +493,7 @@ namespace TimeTrack
                 return;
 
             _costCenterHistoryWarningShown = true;
-            MessageBox.Show(message + "\nO histórico do Excel não será carregado.", "TimeTrack - Histórico de Centro de custo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            Debug.WriteLine(message);
         }
 
         private string GetExistingCostCenterWorkbookPath()
