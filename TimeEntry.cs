@@ -11,6 +11,8 @@ namespace TimeTrack
 
         // TEMPO REAL DE TRABALHO (já descontando pausas)
         public TimeSpan Duracao { get; set; }
+        // Tempo acumulado em reuniões dentro deste intervalo
+        public TimeSpan TempoReuniao { get; set; }
         public bool EhReuniao { get; set; }
 
         public string FormatarParaArquivo()
@@ -24,11 +26,12 @@ namespace TimeTrack
             if (tempoParado < TimeSpan.Zero)
                 tempoParado = TimeSpan.Zero;
 
-            return $"{Usuario} inicio:{Inicio:HH:mm:ss dd/MM/yyyy} " +
-                   $"termino:{Fim:HH:mm:ss dd/MM/yyyy} " +
-                   $"projeto:{Projeto} " +
-                   $"Tempo Trabalho:{Duracao:hh\\:mm\\:ss} " +
-                   $"Tempo Parado:{tempoParado:hh\\:mm\\:ss}";
+                 return $"{Usuario} inicio:{Inicio:HH:mm:ss dd/MM/yyyy} " +
+                     $"termino:{Fim:HH:mm:ss dd/MM/yyyy} " +
+                     $"projeto:{Projeto} " +
+                     $"Tempo Trabalho:{Duracao:hh\\:mm\\:ss} " +
+                     $"Tempo Reuniao:{TempoReuniao:hh\\:mm\\:ss} " +
+                     $"Tempo Parado:{tempoParado:hh\\:mm\\:ss}";
         }
     }
 }

@@ -27,3 +27,35 @@ C:\Users\lucas.leite\Documents\TimeTrackV1.4\Tests\obj\Debug\net472\TimeTrack.Te
 C:\Users\lucas.leite\Documents\TimeTrackV1.4\Tests\obj\Debug\net472\TimeTrac.6471E701.Up2Date
 C:\Users\lucas.leite\Documents\TimeTrackV1.4\Tests\obj\Debug\net472\TimeTrack.Tests.dll
 C:\Users\lucas.leite\Documents\TimeTrackV1.4\Tests\obj\Debug\net472\TimeTrack.Tests.pdb
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\obj\Debug\net472\TimeTrack.Tests.csproj.AssemblyReference.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\obj\Debug\net472\TimeTrack.Tests.csproj.SuggestedBindingRedirects.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\obj\Debug\net472\TimeTrack.Tests.dll.config
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\obj\Debug\net472\TimeTrack.Tests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\obj\Debug\net472\TimeTrack.Tests.AssemblyInfoInputs.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\obj\Debug\net472\TimeTrack.Tests.AssemblyInfo.cs
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\obj\Debug\net472\TimeTrack.Tests.csproj.CoreCompileInputs.cache
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\obj\Debug\net472\TimeTrack.Tests.sourcelink.json
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\obj\Debug\net472\TimeTrack.Tests.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\obj\Debug\net472\TimeTrack.Tests.pdb
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\NUnit3.TestAdapter.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\NUnit3.TestAdapter.pdb
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\nunit.engine.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\nunit.engine.api.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\nunit.engine.core.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\testcentric.engine.metadata.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\TimeTrack.Tests.dll.config
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\TimeTrack.Tests.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\TimeTrack.Tests.pdb
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\DocumentFormat.OpenXml.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\DocumentFormat.OpenXml.Framework.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\Microsoft.VisualStudio.CodeCoverage.Shim.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\nunit.framework.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\System.Buffers.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\System.Memory.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\System.Numerics.Vectors.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\System.Resources.Extensions.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\TimeTrack V1.4.exe
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\TimeTrack V1.4.pdb
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\bin\Debug\net472\TimeTrack V1.4.exe.config
+C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\obj\Debug\net472\TimeTrac.6471E701.Up2Date

@@ -28,13 +28,17 @@ namespace TimeTrack.Services
                 TimeSpan tempoRealTrabalho = tempoTrabalho - tempoParado;
                 if (tempoRealTrabalho < TimeSpan.Zero) tempoRealTrabalho = TimeSpan.Zero;
 
-                TimeSpan tempoTrabalhoNormal = entry.EhReuniao ? TimeSpan.Zero : tempoTrabalho;
-                TimeSpan tempoReuniao = entry.EhReuniao ? tempoTrabalho : TimeSpan.Zero;
+                // Tempo total decorrido (relógio) e tempo de reunião separado
+                TimeSpan tempoReuniao = entry.TempoReuniao;
+                if (tempoReuniao < TimeSpan.Zero) tempoReuniao = TimeSpan.Zero;
+                // tempoTrabalho = Fim - Inicio (relógio)
+                // tempoParado já calculado acima
+                // tempoRealTrabalho = tempoTrabalho - tempoParado
 
                 // 3. Formatação das strings
                 string strInicio = entry.Inicio.ToString("dd/MM/yyyy HH:mm:ss");
                 string strFim = entry.Fim.ToString("dd/MM/yyyy HH:mm:ss");
-                string strTrabalho = tempoTrabalhoNormal.ToString(@"hh\:mm\:ss");
+                string strTrabalho = tempoTrabalho.ToString(@"hh\:mm\:ss");
                 string strReuniao = tempoReuniao.ToString(@"hh\:mm\:ss");
                 string strParado = tempoParado.ToString(@"hh\:mm\:ss");
                 string strRealTrabalho = tempoRealTrabalho.ToString(@"hh\:mm\:ss");
@@ -43,7 +47,14 @@ namespace TimeTrack.Services
                 if (!File.Exists(caminhoCompleto))
                 {
                     string cabecalho = "Usuario;Inicio;Projeto;Fim;Tempo_Trabalho;Tempo_Reuniao;Tempo_Parado;Tempo_Real_Trabalho" + Environment.NewLine;
-                    File.WriteAllText(caminhoCompleto, cabecalho);
+                    try
+                    {
+                        File.WriteAllText(caminhoCompleto, cabecalho);
+                    }
+                    catch (IOException ioEx)
+                    {
+                        throw new IOException("Arquivo de registro está aberto. Feche a planilha e tente novamente.", ioEx);
+                    }
                 }
 
                 // 5. Montagem da linha
@@ -58,7 +69,14 @@ namespace TimeTrack.Services
                     strRealTrabalho);
 
                 // Execute file append on a background thread to avoid blocking UI in .NET Framework
-                await Task.Run(() => File.AppendAllLines(caminhoCompleto, new[] { linhaCsv }));
+                try
+                {
+                    await Task.Run(() => File.AppendAllLines(caminhoCompleto, new[] { linhaCsv }));
+                }
+                catch (IOException ioEx)
+                {
+                    throw new IOException("Arquivo de registro está aberto. Feche a planilha e tente novamente.", ioEx);
+                }
             }
             catch (Exception ex)
             {

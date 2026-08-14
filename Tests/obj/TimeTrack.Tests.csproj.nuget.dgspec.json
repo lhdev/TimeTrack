@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.4\\Tests\\TimeTrack.Tests.csproj": {}
+    "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.6\\Tests\\TimeTrack.Tests.csproj": {}
   },
   "projects": {
-    "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.4\\Tests\\TimeTrack.Tests.csproj": {
+    "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.6\\Tests\\TimeTrack.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.4\\Tests\\TimeTrack.Tests.csproj",
+        "projectUniqueName": "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.6\\Tests\\TimeTrack.Tests.csproj",
         "projectName": "TimeTrack.Tests",
-        "projectPath": "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.4\\Tests\\TimeTrack.Tests.csproj",
+        "projectPath": "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.6\\Tests\\TimeTrack.Tests.csproj",
         "packagesPath": "C:\\Users\\lucas.leite\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.4\\Tests\\obj\\",
+        "outputPath": "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.6\\Tests\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -32,8 +32,8 @@
           "net472": {
             "targetAlias": "net472",
             "projectReferences": {
-              "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.4\\TimeTrack.csproj": {
-                "projectPath": "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.4\\TimeTrack.csproj"
+              "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.6\\TimeTrack.csproj": {
+                "projectPath": "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.6\\TimeTrack.csproj"
               }
             }
           }
@@ -75,14 +75,14 @@
         }
       }
     },
-    "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.4\\TimeTrack.csproj": {
+    "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.6\\TimeTrack.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.4\\TimeTrack.csproj",
+        "projectUniqueName": "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.6\\TimeTrack.csproj",
         "projectName": "TimeTrack V1.4",
-        "projectPath": "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.4\\TimeTrack.csproj",
+        "projectPath": "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.6\\TimeTrack.csproj",
         "packagesPath": "C:\\Users\\lucas.leite\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.4\\obj\\",
+        "outputPath": "C:\\Users\\lucas.leite\\Documents\\TimeTrackV1.6\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -121,6 +121,10 @@
         "net472": {
           "targetAlias": "net472",
           "dependencies": {
+            "DocumentFormat.OpenXml": {
+              "target": "Package",
+              "version": "[3.0.0, )"
+            },
             "System.Resources.Extensions": {
               "target": "Package",
               "version": "[8.0.0, )"

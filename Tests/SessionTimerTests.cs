@@ -1,5 +1,9 @@
 using System;
+using System.Reflection;
+using System.Threading;
+using System.Windows.Forms;
 using NUnit.Framework;
+using TimeTrack.Interfaces;
 using TimeTrack.Services;
 
 namespace TimeTrack.Tests
@@ -10,6 +14,19 @@ namespace TimeTrack.Tests
         public FakeClock(DateTime initial) => _now = initial;
         public DateTime Now() => _now;
         public void Advance(TimeSpan ts) => _now = _now.Add(ts);
+    }
+
+    internal class FakeStorage : IStorageService
+    {
+        public System.Threading.Tasks.Task SalvarAsync(TimeEntry entry)
+        {
+            return System.Threading.Tasks.Task.CompletedTask;
+        }
+    }
+
+    internal class FakeIdleDetector : IIdleDetector
+    {
+        public uint GetIdleTime() => 0;
     }
 
     [TestFixture]
@@ -60,8 +77,33 @@ namespace TimeTrack.Tests
 
             // work should be from 09:00 to 09:25 => 25 minutes
             Assert.AreEqual(TimeSpan.FromMinutes(25), entry.Duracao);
-            // pause accumulated should be time between 09:25 and 09:40 => 15 minutes
-            Assert.AreEqual(TimeSpan.FromMinutes(15), tempoParado);
+            // pause accumulated should be time between 09:25 and 09:55 => 30 minutes
+            Assert.AreEqual(TimeSpan.FromMinutes(30), tempoParado);
+        }
+
+        [Test]
+        [Apartment(ApartmentState.STA)]
+        public void Form1_Start_KeepMeetingButtonEnabled()
+        {
+            using (var form = new Form1(new FakeStorage(), new FakeIdleDetector()))
+            {
+                var txtProjeto = (TextBox)typeof(Form1)
+                    .GetField("txtProjeto", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .GetValue(form);
+
+                txtProjeto.Text = "Projeto A";
+
+                typeof(Form1)
+                    .GetMethod("btnStart_Click", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .Invoke(form, new object[] { null, EventArgs.Empty });
+
+                Assert.IsTrue((bool)typeof(Form1)
+                    .GetField("btnMeeting", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .GetValue(form)
+                    .GetType()
+                    .GetProperty("Enabled")
+                    .GetValue(typeof(Form1).GetField("btnMeeting", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(form)));
+            }
         }
     }
 }

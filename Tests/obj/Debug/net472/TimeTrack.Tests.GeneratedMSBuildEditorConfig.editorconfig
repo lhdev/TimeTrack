@@ -1,6 +1,12 @@
 is_global = true
+build_property.ApplicationManifest = 
+build_property.StartupObject = 
+build_property.ApplicationDefaultFont = 
+build_property.ApplicationHighDpiMode = 
+build_property.ApplicationUseCompatibleTextRendering = 
+build_property.ApplicationVisualStyles = 
 build_property.RootNamespace = TimeTrack.Tests
-build_property.ProjectDir = C:\Users\lucas.leite\Documents\TimeTrackV1.4\Tests\
+build_property.ProjectDir = C:\Users\lucas.leite\Documents\TimeTrackV1.6\Tests\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.CsWinRTUseWindowsUIXamlProjections = false

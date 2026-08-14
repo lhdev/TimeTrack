@@ -10,11 +10,14 @@ namespace TimeTrack.Services
 
         private TimeSpan _tempoAcumulado = TimeSpan.Zero;
         private TimeSpan _tempoPausaAcumulado = TimeSpan.Zero;
+        private TimeSpan _tempoReuniaoAcumulado = TimeSpan.Zero;
 
         private DateTime? _inicioPausa = null;
+        private DateTime? _inicioReuniao = null;
 
         private bool _estaPausado = false;
         private bool _estaRodando = false;
+        private bool _estaEmReuniao = false;
 
         public bool EstaRodando => _estaRodando;
         public bool EstaPausado => _estaPausado;
@@ -49,6 +52,17 @@ namespace TimeTrack.Services
             DateTime now = _now();
             _tempoAcumulado += now - _startTime;
             _inicioPausa = now;
+            // if a meeting was active, end it and store accumulated meeting time
+            if (_estaEmReuniao)
+            {
+                if (_inicioReuniao.HasValue)
+                {
+                    _tempoReuniaoAcumulado += now - _inicioReuniao.Value;
+                    _inicioReuniao = null;
+                }
+                _estaEmReuniao = false;
+            }
+
             _estaPausado = true;
         }
 
@@ -71,6 +85,17 @@ namespace TimeTrack.Services
             if (!_estaRodando) return;
             _tempoAcumulado += inicioRealPausa - _startTime;
             _inicioPausa = inicioRealPausa;
+            // end any active meeting when pausing by inactivity
+            if (_estaEmReuniao)
+            {
+                if (_inicioReuniao.HasValue)
+                {
+                    _tempoReuniaoAcumulado += inicioRealPausa - _inicioReuniao.Value;
+                    _inicioReuniao = null;
+                }
+                _estaEmReuniao = false;
+            }
+
             _estaPausado = true;
         }
 
@@ -92,6 +117,36 @@ namespace TimeTrack.Services
             return pause;
         }
 
+        public TimeSpan GetMeetingAccumulated()
+        {
+            DateTime now = _now();
+            TimeSpan reuniao = _tempoReuniaoAcumulado;
+            if (_inicioReuniao.HasValue)
+                reuniao += now - _inicioReuniao.Value;
+            return reuniao;
+        }
+
+        public bool EstaEmReuniao => _estaEmReuniao;
+
+        public void StartMeeting()
+        {
+            if (!_estaRodando || _estaEmReuniao) return;
+            _inicioReuniao = _now();
+            _estaEmReuniao = true;
+        }
+
+        public void EndMeeting()
+        {
+            if (!_estaEmReuniao) return;
+            DateTime now = _now();
+            if (_inicioReuniao.HasValue)
+            {
+                _tempoReuniaoAcumulado += now - _inicioReuniao.Value;
+                _inicioReuniao = null;
+            }
+            _estaEmReuniao = false;
+        }
+
         public TimeEntry End(string usuario, string projeto, bool ehReuniao)
         {
             DateTime now = _now();
@@ -100,6 +155,14 @@ namespace TimeTrack.Services
             else if (_inicioPausa.HasValue)
                 _tempoPausaAcumulado += now - _inicioPausa.Value;
 
+            // finalize any ongoing meeting interval
+            if (_estaEmReuniao && _inicioReuniao.HasValue)
+            {
+                _tempoReuniaoAcumulado += now - _inicioReuniao.Value;
+                _inicioReuniao = null;
+                _estaEmReuniao = false;
+            }
+
             var entry = new TimeEntry
             {
                 Usuario = usuario,
@@ -107,6 +170,7 @@ namespace TimeTrack.Services
                 Inicio = _startTimeOriginal,
                 Fim = now,
                 Duracao = _tempoAcumulado,
+                TempoReuniao = _tempoReuniaoAcumulado,
                 EhReuniao = ehReuniao
             };
 
@@ -119,6 +183,9 @@ namespace TimeTrack.Services
             _tempoAcumulado = TimeSpan.Zero;
             _tempoPausaAcumulado = TimeSpan.Zero;
             _inicioPausa = null;
+            _tempoReuniaoAcumulado = TimeSpan.Zero;
+            _inicioReuniao = null;
+            _estaEmReuniao = false;
             _estaRodando = false;
             _estaPausado = false;
         }

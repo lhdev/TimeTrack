@@ -6,6 +6,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Win32;
 using TimeTrack.Interfaces;
 using TimeTrack.Services;
 using System.Drawing;
@@ -71,6 +72,7 @@ namespace TimeTrack
             _recentProjects = LoadRecentProjects().ToList();
             ConfigureProjectTextAutoComplete();
             BeginCostCenterHistoryLoad();
+            SystemEvents.SessionEnding += SystemEvents_SessionEnding;
 
             lblUsuario.Text = $"Usuário: {_currentUser}";
             btnEnd.Enabled = false;
@@ -136,6 +138,7 @@ namespace TimeTrack
             btnEnd.Enabled = true;
             txtProjeto.Enabled = false;
             btnPause.Text = "Pausar";
+            btnMeeting.Text = "Reunião";
             UpdateMeetingButtonState();
         }
 
@@ -147,8 +150,23 @@ namespace TimeTrack
                 return;
             }
 
+            if (_session.EstaRodando)
+            {
+                if (_isMeetingSession)
+                    return;
+
+                _isMeetingSession = true;
+                _session.StartMeeting();
+                btnMeeting.Enabled = false;
+                btnMeeting.Text = "Reunião ativa";
+                // while in meeting, use the pause button as 'Retomar' to leave the meeting
+                btnPause.Text = "Retomar";
+                return;
+            }
+
             _session.Start();
             _isMeetingSession = true;
+            _session.StartMeeting();
             _bloqueadoPorInatividade = false;
             _aguardandoConfirmacaoRetorno = false;
 
@@ -162,7 +180,9 @@ namespace TimeTrack
             btnPause.Enabled = true;
             btnEnd.Enabled = true;
             txtProjeto.Enabled = false;
-            btnPause.Text = "Pausar";
+            // during a meeting, the pause button acts as 'Retomar' to finish the meeting
+            btnPause.Text = "Retomar";
+            btnMeeting.Text = "Reunião ativa";
             UpdateMeetingButtonState();
         }
 
@@ -173,15 +193,40 @@ namespace TimeTrack
 
         private void UpdateMeetingButtonState()
         {
-            btnMeeting.Enabled = !string.IsNullOrWhiteSpace(txtProjeto.Text) && !_session.EstaRodando;
+            bool podeAtivarReuniao = !string.IsNullOrWhiteSpace(txtProjeto.Text) && (!_session.EstaRodando || !_isMeetingSession);
+            btnMeeting.Enabled = podeAtivarReuniao;
+            if (!_session.EstaRodando)
+                btnMeeting.Text = "Reunião";
+            else if (_isMeetingSession)
+                btnMeeting.Text = "Reunião ativa";
+            else
+                btnMeeting.Text = "Reunião";
         }
 
         private void btnPause_Click(object sender, EventArgs e)
         {
+            if (_isMeetingSession)
+            {
+                // when in meeting, pause button functions as 'Retomar' (end meeting)
+                EndMeetingUI();
+                return;
+            }
+
             if (_session.EstaPausado)
                 Retomar();
             else
                 PausarManual();
+        }
+
+        private void EndMeetingUI()
+        {
+            _session.EndMeeting();
+            _isMeetingSession = false;
+            // restore normal pause label
+            btnPause.Text = "Pausar";
+            btnMeeting.Text = "Reunião";
+            AtualizarCorCronometro();
+            UpdateMeetingButtonState();
         }
 
         private void PausarManual()
@@ -332,21 +377,42 @@ namespace TimeTrack
             var tempoParado = _session.GetPauseAccumulated();
             var novoRegistro = _session.End(_currentUser, txtProjeto.Text, _isMeetingSession);
 
-            try
+            bool saved = false;
+            while (!saved)
             {
-                await _storage.SalvarAsync(novoRegistro);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Falha ao salvar registro: " + ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                try
+                {
+                    await _storage.SalvarAsync(novoRegistro);
+                    saved = true;
+                }
+                catch (IOException ioEx)
+                {
+                    var result = MessageBox.Show(
+                        "Não foi possível salvar porque o arquivo de registro está aberto. Feche a planilha e clique em 'Tentar Novamente'.",
+                        "Erro ao salvar",
+                        MessageBoxButtons.RetryCancel,
+                        MessageBoxIcon.Warning);
+
+                    if (result == DialogResult.Cancel)
+                    {
+                        // allow user to decide later; keep UI state as-is
+                        tmrRelogio.Start();
+                        return;
+                    }
+                    // else loop and retry
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Falha ao salvar registro: " + ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    break;
+                }
             }
 
-            MessageBox.Show( "Registro salvo com sucesso!\n"
-                //$"Tempo trabalhado: {novoRegistro.Duracao:hh\\:mm\\:ss}\n" +
-               //$"Tempo parado: {tempoParado:hh\\:mm\\:ss}"
-            );
-
-            LimparInterface();
+            if (saved)
+            {
+                MessageBox.Show("Registro salvo com sucesso!");
+                LimparInterface();
+            }
         }
 
         private void LimparInterface()
@@ -356,6 +422,7 @@ namespace TimeTrack
             btnEnd.Enabled = false;
             txtProjeto.Enabled = true;
             txtProjeto.Clear();
+            btnMeeting.Text = "Reunião";
 
             lblCronometro.Text = "00:00:00";
             lblCronometro.ForeColor = _corNormal;
@@ -367,6 +434,23 @@ namespace TimeTrack
             UpdateMeetingButtonState();
         }
 
+        private void SystemEvents_SessionEnding(object sender, SessionEndingEventArgs e)
+        {
+            if (!_session.EstaRodando)
+                return;
+
+            try
+            {
+                tmrRelogio?.Stop();
+                var novoRegistro = _session.End(_currentUser, txtProjeto.Text, _isMeetingSession);
+                _storage.SalvarAsync(novoRegistro).GetAwaiter().GetResult();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Erro ao salvar apontamento durante desligamento: {ex.Message}");
+            }
+        }
+
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             if (e.CloseReason == CloseReason.UserClosing)
@@ -375,6 +459,12 @@ namespace TimeTrack
                 WindowState = FormWindowState.Minimized;
                 notifyIcon1.Visible = true;
             }
+        }
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            SystemEvents.SessionEnding -= SystemEvents_SessionEnding;
+            base.OnFormClosed(e);
         }
 
         private void ConfigureProjectTextAutoComplete()
